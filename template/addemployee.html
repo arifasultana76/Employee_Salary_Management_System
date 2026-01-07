@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block body %}
+
+<style>
+    body {
+        background-color: #f5f7fa;
+        font-family: Arial, sans-serif;
+    }
+
+    .form-box {
+        max-width: 420px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-box h2 {
+        text-align: center;
+        color: #06783f;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 12px;
+    }
+
+    input[type=text],
+    input[type=number] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    input[type=submit] {
+        width: 100%;
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    input[type=submit]:hover {
+        background-color: #43a047;
+    }
+</style>
+
+<div class="form-box">
+    <h2>Add Employee</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter employee name">
+
+        <label>Address</label>
+        <input type="text" name="address" placeholder="Enter address">
+
+        <label>Basic Salary</label>
+        <input type="number" name="basic_salary" placeholder="Enter basic salary">
+
+        <label>HRA Percent</label>
+        <input type="number" name="hra_percent" placeholder="Enter HRA percent">
+
+        <label>DA Percent</label>
+        <input type="number" name="da_percent" placeholder="Enter DA percent">
+
+        <label>TA Percent</label>
+        <input type="number" name="ta_percent" placeholder="Enter TA percent">
+
+        <label>Overtime Hours</label>
+        <input type="number" name="overtime_hours" placeholder="Enter overtime hours">
+
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+{% endblock body %}

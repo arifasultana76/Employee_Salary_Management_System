@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block body %}
+
+<style>
+    body {
+        background-color: #f5f7fa;
+        font-family: Arial, sans-serif;
+    }
+
+    .form-box {
+        max-width: 420px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-box h2 {
+        text-align: center;
+        color: #045f73;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 12px;
+    }
+
+    input[type=text],
+    input[type=number] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    input[type=submit] {
+        width: 100%;
+        background-color: #547ff5;
+        color: white;
+        padding: 12px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    input[type=submit]:hover {
+        background-color: #3f6ae1;
+    }
+</style>
+
+<div class="form-box">
+    <h2>Edit Employee</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ employee.name }}">
+
+        <label>Address</label>
+        <input type="text" name="address" value="{{ employee.address }}">
+
+        <label>Basic Salary</label>
+        <input type="number" name="basic_salary" value="{{ employee.basic_salary }}">
+
+        <label>HRA Percent</label>
+        <input type="number" name="hra_percent" value="{{ employee.hra_percent }}">
+
+        <label>DA Percent</label>
+        <input type="number" name="da_percent" value="{{ employee.da_percent }}">
+
+        <label>TA Percent</label>
+        <input type="number" name="ta_percent" value="{{ employee.ta_percent }}">
+
+        <label>Overtime Hours</label>
+        <input type="number" name="overtime_hours" value="{{ employee.overtime_hours }}">
+
+        <input type="submit" value="Update">
+    </form>
+</div>
+
+{% endblock body %}
